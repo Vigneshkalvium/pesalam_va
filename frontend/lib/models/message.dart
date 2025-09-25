@@ -1,4 +1,4 @@
-import 'package:frontend/models/user.dart';
+import 'package:PesalamVa/models/user.dart';
 
 class Message {
   final String id;
@@ -28,10 +28,10 @@ class Message {
   }
 
   Map<String, dynamic> toJson() => {
-        '_id': id,
-        'sender': sender.toJson(),
-        'content': content,
-        'createdAt': timestamp.toIso8601String(),
-        'readBy': readBy.map((user) => user.toJson()).toList(),
-      };
+    '_id': id,
+    'sender': sender.toJson(),
+    'content': content,
+    'createdAt': timestamp.toIso8601String(),
+    'readBy': readBy.map((user) => user.toJson()).toList(),
+  };
 }

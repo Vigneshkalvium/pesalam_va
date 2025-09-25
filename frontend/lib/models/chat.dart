@@ -1,5 +1,5 @@
-import 'package:frontend/models/user.dart';
-import 'package:frontend/models/message.dart';
+import 'package:PesalamVa/models/user.dart';
+import 'package:PesalamVa/models/message.dart';
 
 class Chat {
   final String id;
@@ -37,12 +37,12 @@ class Chat {
   }
 
   Map<String, dynamic> toJson() => {
-        '_id': id,
-        'users': users.map((user) => user.toJson()).toList(),
-        'isGroupChat': isGroupChat,
-        'chatName': chatName,
-        'latestMessage': latestMessage?.toJson(),
-        'createdAt': createdAt.toIso8601String(),
-        'updatedAt': updatedAt.toIso8601String(),
-      };
+    '_id': id,
+    'users': users.map((user) => user.toJson()).toList(),
+    'isGroupChat': isGroupChat,
+    'chatName': chatName,
+    'latestMessage': latestMessage?.toJson(),
+    'createdAt': createdAt.toIso8601String(),
+    'updatedAt': updatedAt.toIso8601String(),
+  };
 }

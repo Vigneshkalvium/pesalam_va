@@ -3,7 +3,7 @@ const Chat = require('../models/chatModel');
 const User = require('../models/userModel');
 
 const accessChat = asyncHandler(async (req, res) => {
-  const { userId } = req.body;
+  const { userId, secretCode } = req.body;
 
   if (!userId) {
     console.log('UserId param not sent with request');
@@ -32,6 +32,7 @@ const accessChat = asyncHandler(async (req, res) => {
       chatName: 'sender',
       isGroupChat: false,
       users: [req.user._id, userId],
+      secretCode: secretCode,
     };
 
     try {
@@ -68,4 +69,16 @@ const fetchChats = asyncHandler(async (req, res) => {
   }
 });
 
-module.exports = { accessChat, fetchChats };
+const verifySecretCode = asyncHandler(async (req, res) => {
+  const { chatId, secretCode } = req.body;
+
+  const chat = await Chat.findById(chatId);
+
+  if (chat && chat.secretCode === secretCode) {
+    res.status(200).send({ message: 'Secret code verified successfully' });
+  } else {
+    res.status(401).send({ message: 'Invalid secret code' });
+  }
+});
+
+module.exports = { accessChat, fetchChats, verifySecretCode };
